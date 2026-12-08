@@ -1,4 +1,4 @@
-# GPT-2 in 90 Minutes
+# LLM Chatbot in 90 Minutes
 
 A compressed, live, coding-along version of Andrej Karpathy's
 ["Let's reproduce GPT-2"](https://github.com/karpathy/build-nanogpt) for a
@@ -16,7 +16,7 @@ checks as the original — trimmed in scope, not rewritten.
 
 ## Training data
 
-Tiny Shakespeare, tokenized with the GPT-2 BPE tokenizer — used for both the
+Tiny Shakespeare, tokenized with the tiktoken BPE tokenizer — used for both the
 pre-event prep run and the live training demo. $0 GPU budget: no large
 dataset, no paid rental. The live demo trains for a few epochs in real time
 as the conclusive "gradient descent learns language" moment.
