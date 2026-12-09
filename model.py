@@ -13,7 +13,7 @@ from torch.nn import functional as F
 @dataclass
 class GPTConfig:
     block_size: int = 1024
-    vocab_size: int = 50304
+    vocab_size: int = 50304 #we want a nice 2^n divisior, 128 * 393
     n_layer: int = 12
     n_head: int = 12
     n_embd: int = 768
@@ -22,33 +22,33 @@ class GPTConfig:
 class CausalSelfAttention(nn.Module):
     def __init__(self, config: GPTConfig):
         super().__init__()
-        # TODO (live): qkv projection, output projection, n_head/n_embd bookkeeping
+        #TODO live: qkv projection, output projection, n_head/n_embd bookkeeping
         raise NotImplementedError
 
     def forward(self, x):
-        # TODO (live): split into heads, F.scaled_dot_product_attention, merge heads, project out
+        # TODO live: split into heads, F.scaled_dot_product_attention, merge heads, project out
         raise NotImplementedError
 
 
 class MLP(nn.Module):
     def __init__(self, config: GPTConfig):
         super().__init__()
-        # TODO (live): c_fc, gelu, c_proj
+        # TODO live: c_fc, gelu, c_proj
         raise NotImplementedError
 
     def forward(self, x):
-        # TODO (live)
+        # TODO live
         raise NotImplementedError
 
 
 class Block(nn.Module):
     def __init__(self, config: GPTConfig):
         super().__init__()
-        # TODO (live): ln_1, attn, ln_2, mlp, residual connections
+        # TODO live: ln_1, attn, ln_2, mlp, residual connections
         raise NotImplementedError
 
     def forward(self, x):
-        # TODO (live)
+        # TODO live
         raise NotImplementedError
 
 
