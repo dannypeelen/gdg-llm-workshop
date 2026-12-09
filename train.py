@@ -35,12 +35,9 @@ def train(max_steps=300, checkpoint_path="our_llm.pt"):
     # for now), training loop with loss printing — few epochs on tiny-shakespeare
 
     # --- SPEED TRICKS LIVE-CODED HERE DURING THE SESSION ---
-    # TF32 matmul precision, bf16 autocast, fused AdamW, grad clipping,
-    # cosine LR schedule + warmup, gradient accumulation
+    # AdamW, grad clipping, .comiple
 
-    # sanity check: sample from the model, same as Karpathy does live.
-    # `model` comes from the TODO section above (not defined yet until
-    # that's live-coded) — noqa'd rather than left for the linter to flag.
+    
     enc = tiktoken.get_encoding("gpt2")
     model.eval()  # noqa: F821
     context = torch.tensor([enc.encode("\n")], dtype=torch.long, device=device)
@@ -48,9 +45,9 @@ def train(max_steps=300, checkpoint_path="our_llm.pt"):
     print("--- sample ---")
     print(enc.decode(out[0].tolist()))
 
-    torch.save(model.state_dict(), checkpoint_path)  # noqa: F821
+    torch.save(model.state_dict(), checkpoint_path)
     print(f"saved checkpoint to {checkpoint_path}")
-    return model  # noqa: F821
+    return model 
 
 
 if __name__ == "__main__":
